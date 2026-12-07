@@ -1,0 +1,2476 @@
+{
+ "spec_version": 498,
+ "source": "wss://entrypoint-finney.opentensor.ai:443",
+ "pallets": {
+  "System": {
+   "index": 0,
+   "errors": [
+    {
+     "index": 0,
+     "name": "InvalidSpecName",
+     "docs": "The name of specification does not match between the current runtime and the new runtime."
+    },
+    {
+     "index": 1,
+     "name": "SpecVersionNeedsToIncrease",
+     "docs": "The specification version is not allowed to decrease between the current runtime and the new runtime."
+    },
+    {
+     "index": 2,
+     "name": "FailedToExtractRuntimeVersion",
+     "docs": "Failed to extract the runtime version from the new runtime.  Either calling `Core_version` or decoding `RuntimeVersion` failed."
+    },
+    {
+     "index": 3,
+     "name": "NonDefaultComposite",
+     "docs": "Suicide called when the account has non-default composite data."
+    },
+    {
+     "index": 4,
+     "name": "NonZeroRefCount",
+     "docs": "There is a non-zero reference count preventing the account from being purged."
+    },
+    {
+     "index": 5,
+     "name": "CallFiltered",
+     "docs": "The origin filter prevent the call to be dispatched."
+    },
+    {
+     "index": 6,
+     "name": "MultiBlockMigrationsOngoing",
+     "docs": "A multi-block migration is ongoing and prevents the current code from being replaced."
+    },
+    {
+     "index": 7,
+     "name": "NothingAuthorized",
+     "docs": "No upgrade authorized."
+    },
+    {
+     "index": 8,
+     "name": "Unauthorized",
+     "docs": "The submitted code is not authorized."
+    }
+   ]
+  },
+  "Grandpa": {
+   "index": 4,
+   "errors": [
+    {
+     "index": 0,
+     "name": "PauseFailed",
+     "docs": "Attempt to signal GRANDPA pause when the authority set isn't live (either paused or already pending pause)."
+    },
+    {
+     "index": 1,
+     "name": "ResumeFailed",
+     "docs": "Attempt to signal GRANDPA resume when the authority set isn't paused (either live or already pending resume)."
+    },
+    {
+     "index": 2,
+     "name": "ChangePending",
+     "docs": "Attempt to signal GRANDPA change with one already pending."
+    },
+    {
+     "index": 3,
+     "name": "TooSoon",
+     "docs": "Cannot signal forced change so soon after last."
+    },
+    {
+     "index": 4,
+     "name": "InvalidKeyOwnershipProof",
+     "docs": "A key ownership proof provided as part of an equivocation report is invalid."
+    },
+    {
+     "index": 5,
+     "name": "InvalidEquivocationProof",
+     "docs": "An equivocation proof provided as part of an equivocation report is invalid."
+    },
+    {
+     "index": 6,
+     "name": "DuplicateOffenceReport",
+     "docs": "A given equivocation report is valid but already previously reported."
+    }
+   ]
+  },
+  "Balances": {
+   "index": 5,
+   "errors": [
+    {
+     "index": 0,
+     "name": "VestingBalance",
+     "docs": "Vesting balance too high to send value."
+    },
+    {
+     "index": 1,
+     "name": "LiquidityRestrictions",
+     "docs": "Account liquidity restrictions prevent withdrawal."
+    },
+    {
+     "index": 2,
+     "name": "InsufficientBalance",
+     "docs": "Balance too low to send value."
+    },
+    {
+     "index": 3,
+     "name": "ExistentialDeposit",
+     "docs": "Value too low to create account due to existential deposit."
+    },
+    {
+     "index": 4,
+     "name": "Expendability",
+     "docs": "Transfer/payment would kill account."
+    },
+    {
+     "index": 5,
+     "name": "ExistingVestingSchedule",
+     "docs": "A vesting schedule already exists for this account."
+    },
+    {
+     "index": 6,
+     "name": "DeadAccount",
+     "docs": "Beneficiary account must pre-exist."
+    },
+    {
+     "index": 7,
+     "name": "TooManyReserves",
+     "docs": "Number of named reserves exceed `MaxReserves`."
+    },
+    {
+     "index": 8,
+     "name": "TooManyHolds",
+     "docs": "Number of holds exceed `VariantCountOf<T::RuntimeHoldReason>`."
+    },
+    {
+     "index": 9,
+     "name": "TooManyFreezes",
+     "docs": "Number of freezes exceed `MaxFreezes`."
+    },
+    {
+     "index": 10,
+     "name": "IssuanceDeactivated",
+     "docs": "The issuance cannot be modified since it is already deactivated."
+    },
+    {
+     "index": 11,
+     "name": "DeltaZero",
+     "docs": "The delta cannot be zero."
+    }
+   ]
+  },
+  "SubtensorModule": {
+   "index": 7,
+   "errors": [
+    {
+     "index": 0,
+     "name": "RootNetworkDoesNotExist",
+     "docs": "The root network does not exist."
+    },
+    {
+     "index": 1,
+     "name": "InvalidIpType",
+     "docs": "The user is trying to serve an axon which is not of type 4 (IPv4) or 6 (IPv6)."
+    },
+    {
+     "index": 2,
+     "name": "InvalidIpAddress",
+     "docs": "An invalid IP address is passed to the serve function."
+    },
+    {
+     "index": 3,
+     "name": "InvalidPort",
+     "docs": "An invalid port is passed to the serve function."
+    },
+    {
+     "index": 4,
+     "name": "HotKeyNotRegisteredInSubNet",
+     "docs": "The hotkey is not registered in subnet"
+    },
+    {
+     "index": 5,
+     "name": "HotKeyAccountNotExists",
+     "docs": "The hotkey does not exists"
+    },
+    {
+     "index": 6,
+     "name": "HotKeyNotRegisteredInNetwork",
+     "docs": "The hotkey is not registered in any subnet."
+    },
+    {
+     "index": 7,
+     "name": "NonAssociatedColdKey",
+     "docs": "Request to stake, unstake or subscribe is made by a coldkey that is not associated with the hotkey account."
+    },
+    {
+     "index": 8,
+     "name": "NotEnoughStake",
+     "docs": "The caller does not have enought stake to perform this action."
+    },
+    {
+     "index": 9,
+     "name": "NotEnoughStakeToWithdraw",
+     "docs": "The caller is requesting removing more stake than there exists in the staking account. See: \"[remove_stake()]\"."
+    },
+    {
+     "index": 10,
+     "name": "NotEnoughStakeToSetWeights",
+     "docs": "The caller is requesting to set weights but the caller has less than minimum stake required to set weights (less than WeightsMinStake)."
+    },
+    {
+     "index": 11,
+     "name": "NotEnoughStakeToSetChildkeys",
+     "docs": "The parent hotkey doesn't have enough own stake to set childkeys."
+    },
+    {
+     "index": 12,
+     "name": "NotEnoughBalanceToStake",
+     "docs": "The caller is requesting adding more stake than there exists in the coldkey account. See: \"[add_stake()]\""
+    },
+    {
+     "index": 13,
+     "name": "BalanceWithdrawalError",
+     "docs": "The caller is trying to add stake, but for some reason the requested amount could not be withdrawn from the coldkey account."
+    },
+    {
+     "index": 14,
+     "name": "ZeroBalanceAfterWithdrawn",
+     "docs": "Unsuccessfully withdraw, balance could be zero (can not make account exist) after withdrawal."
+    },
+    {
+     "index": 15,
+     "name": "NeuronNoValidatorPermit",
+     "docs": "The caller is setting non-self weights or a service without being a permitted validator."
+    },
+    {
+     "index": 16,
+     "name": "WeightVecNotEqualSize",
+     "docs": "The caller is attempting to set the weight keys and values but these vectors have different size."
+    },
+    {
+     "index": 17,
+     "name": "DuplicateUids",
+     "docs": "The caller is attempting to set weights with duplicate UIDs in the weight matrix."
+    },
+    {
+     "index": 18,
+     "name": "UidVecContainInvalidOne",
+     "docs": "The caller is attempting to set weight to at least one UID that does not exist in the metagraph."
+    },
+    {
+     "index": 19,
+     "name": "WeightVecLengthIsLow",
+     "docs": "The dispatch is attempting to set weights on chain with fewer elements than are allowed."
+    },
+    {
+     "index": 20,
+     "name": "TooManyRegistrationsThisBlock",
+     "docs": "Number of registrations in this block exceeds the allowed number (i.e., exceeds the subnet hyperparameter \"max_regs_per_block\")."
+    },
+    {
+     "index": 21,
+     "name": "HotKeyAlreadyRegisteredInSubNet",
+     "docs": "The caller is requesting registering a neuron which already exists in the active set."
+    },
+    {
+     "index": 22,
+     "name": "NewHotKeyIsSameWithOld",
+     "docs": "The new hotkey is the same as old one"
+    },
+    {
+     "index": 23,
+     "name": "NewHotKeyNotCleanForRootSwap",
+     "docs": "The new hotkey has outstanding root claimable or non-zero root stake, so the root rate-book cannot be merged without misallocating dividends."
+    },
+    {
+     "index": 24,
+     "name": "InvalidWorkBlock",
+     "docs": "The supplied PoW hash block is in the future or negative."
+    },
+    {
+     "index": 25,
+     "name": "InvalidDifficulty",
+     "docs": "The supplied PoW hash block does not meet the network difficulty."
+    },
+    {
+     "index": 26,
+     "name": "InvalidSeal",
+     "docs": "The supplied PoW hash seal does not match the supplied work."
+    },
+    {
+     "index": 27,
+     "name": "MaxWeightExceeded",
+     "docs": "The dispatch is attempting to set weights on chain with weight value exceeding the configured max weight limit (currently `u16::MAX`)."
+    },
+    {
+     "index": 28,
+     "name": "HotKeyAlreadyDelegate",
+     "docs": "The hotkey is attempting to become a delegate when the hotkey is already a delegate."
+    },
+    {
+     "index": 29,
+     "name": "SettingWeightsTooFast",
+     "docs": "A transactor exceeded the rate limit for setting weights."
+    },
+    {
+     "index": 30,
+     "name": "IncorrectWeightVersionKey",
+     "docs": "A validator is attempting to set weights from a validator with incorrect weight version."
+    },
+    {
+     "index": 31,
+     "name": "ServingRateLimitExceeded",
+     "docs": "An axon or prometheus serving exceeded the rate limit for a registered neuron."
+    },
+    {
+     "index": 32,
+     "name": "UidsLengthExceedUidsInSubNet",
+     "docs": "The caller is attempting to set weights with more UIDs than allowed."
+    },
+    {
+     "index": 33,
+     "name": "NetworkTxRateLimitExceeded",
+     "docs": "A transactor exceeded the rate limit for add network transaction."
+    },
+    {
+     "index": 34,
+     "name": "DelegateTxRateLimitExceeded",
+     "docs": "A transactor exceeded the rate limit for delegate transaction."
+    },
+    {
+     "index": 35,
+     "name": "HotKeySetTxRateLimitExceeded",
+     "docs": "A transactor exceeded the rate limit for setting or swapping hotkey."
+    },
+    {
+     "index": 36,
+     "name": "StakingRateLimitExceeded",
+     "docs": "A transactor exceeded the rate limit for staking."
+    },
+    {
+     "index": 37,
+     "name": "SubNetRegistrationDisabled",
+     "docs": "Registration is disabled."
+    },
+    {
+     "index": 38,
+     "name": "TooManyRegistrationsThisInterval",
+     "docs": "The number of registration attempts exceeded the allowed number in the interval."
+    },
+    {
+     "index": 39,
+     "name": "TransactorAccountShouldBeHotKey",
+     "docs": "The hotkey is required to be the origin."
+    },
+    {
+     "index": 40,
+     "name": "FaucetDisabled",
+     "docs": "Faucet is disabled."
+    },
+    {
+     "index": 41,
+     "name": "NotSubnetOwner",
+     "docs": "Not a subnet owner."
+    },
+    {
+     "index": 42,
+     "name": "RegistrationNotPermittedOnRootSubnet",
+     "docs": "Operation is not permitted on the root subnet."
+    },
+    {
+     "index": 43,
+     "name": "StakeTooLowForRoot",
+     "docs": "A root registrant must hold at least as much root stake as the seat it would evict."
+    },
+    {
+     "index": 44,
+     "name": "AllNetworksInImmunity",
+     "docs": "All subnets are in the immunity period."
+    },
+    {
+     "index": 45,
+     "name": "NotEnoughBalanceToPaySwapHotKey",
+     "docs": "Not enough balance to pay swapping hotkey."
+    },
+    {
+     "index": 46,
+     "name": "NotRootSubnet",
+     "docs": "Netuid does not match for setting root network weights."
+    },
+    {
+     "index": 47,
+     "name": "CanNotSetRootNetworkWeights",
+     "docs": "Can not set weights for the root network."
+    },
+    {
+     "index": 48,
+     "name": "NoNeuronIdAvailable",
+     "docs": "No neuron ID is available."
+    },
+    {
+     "index": 49,
+     "name": "DelegateTakeTooLow",
+     "docs": "Delegate take is too low."
+    },
+    {
+     "index": 50,
+     "name": "DelegateTakeTooHigh",
+     "docs": "Delegate take is too high."
+    },
+    {
+     "index": 51,
+     "name": "NoWeightsCommitFound",
+     "docs": "No commit found for the provided hotkey+netuid combination when attempting to reveal the weights."
+    },
+    {
+     "index": 52,
+     "name": "InvalidRevealCommitHashNotMatch",
+     "docs": "Committed hash does not equal the hashed reveal data."
+    },
+    {
+     "index": 53,
+     "name": "CommitRevealEnabled",
+     "docs": "Attempting to call set_weights when commit/reveal is enabled"
+    },
+    {
+     "index": 54,
+     "name": "CommitRevealDisabled",
+     "docs": "Attemtping to commit/reveal weights when disabled."
+    },
+    {
+     "index": 55,
+     "name": "LiquidAlphaDisabled",
+     "docs": "Attempting to set alpha high/low while disabled"
+    },
+    {
+     "index": 56,
+     "name": "AlphaHighTooLow",
+     "docs": "Alpha high is too low: alpha_high > 0.8"
+    },
+    {
+     "index": 57,
+     "name": "AlphaLowOutOfRange",
+     "docs": "Alpha low is out of range: alpha_low > 0 && alpha_low < 0.8"
+    },
+    {
+     "index": 58,
+     "name": "ColdKeyAlreadyAssociated",
+     "docs": "Retired: coldkey swaps into an already-used destination now merge. Kept for SCALE error-index stability; never returned by current runtimes."
+    },
+    {
+     "index": 59,
+     "name": "NotEnoughBalanceToPaySwapColdKey",
+     "docs": "The coldkey balance is not enough to pay for the swap"
+    },
+    {
+     "index": 60,
+     "name": "InvalidChild",
+     "docs": "Attempting to set an invalid child for a hotkey on a network."
+    },
+    {
+     "index": 61,
+     "name": "DuplicateChild",
+     "docs": "Duplicate child when setting children."
+    },
+    {
+     "index": 62,
+     "name": "ProportionOverflow",
+     "docs": "Proportion overflow when setting children."
+    },
+    {
+     "index": 63,
+     "name": "TooManyChildren",
+     "docs": "Too many children MAX 5."
+    },
+    {
+     "index": 64,
+     "name": "TxRateLimitExceeded",
+     "docs": "Default transaction rate limit exceeded."
+    },
+    {
+     "index": 65,
+     "name": "ColdkeySwapAnnouncementNotFound",
+     "docs": "Coldkey swap announcement not found"
+    },
+    {
+     "index": 66,
+     "name": "ColdkeySwapTooEarly",
+     "docs": "Coldkey swap too early."
+    },
+    {
+     "index": 67,
+     "name": "ColdkeySwapReannouncedTooEarly",
+     "docs": "Coldkey swap reannounced too early."
+    },
+    {
+     "index": 68,
+     "name": "AnnouncedColdkeyHashDoesNotMatch",
+     "docs": "The announced coldkey hash does not match the new coldkey hash."
+    },
+    {
+     "index": 69,
+     "name": "ColdkeySwapAlreadyDisputed",
+     "docs": "Coldkey swap already disputed"
+    },
+    {
+     "index": 70,
+     "name": "NewColdKeyIsHotkey",
+     "docs": "New coldkey is hotkey"
+    },
+    {
+     "index": 71,
+     "name": "InvalidChildkeyTake",
+     "docs": "Childkey take is invalid."
+    },
+    {
+     "index": 72,
+     "name": "TxChildkeyTakeRateLimitExceeded",
+     "docs": "Childkey take rate limit exceeded."
+    },
+    {
+     "index": 73,
+     "name": "InvalidIdentity",
+     "docs": "Invalid identity."
+    },
+    {
+     "index": 74,
+     "name": "MechanismDoesNotExist",
+     "docs": "Subnet mechanism does not exist."
+    },
+    {
+     "index": 75,
+     "name": "StakeUnavailable",
+     "docs": "Trying to unstake or re-lock the locked amount."
+    },
+    {
+     "index": 76,
+     "name": "SubnetNotExists",
+     "docs": "Trying to perform action on non-existent subnet."
+    },
+    {
+     "index": 77,
+     "name": "TooManyUnrevealedCommits",
+     "docs": "Maximum commit limit reached"
+    },
+    {
+     "index": 78,
+     "name": "ExpiredWeightCommit",
+     "docs": "Attempted to reveal weights that are expired."
+    },
+    {
+     "index": 79,
+     "name": "RevealTooEarly",
+     "docs": "Attempted to reveal weights too early."
+    },
+    {
+     "index": 80,
+     "name": "InputLengthsUnequal",
+     "docs": "Attempted to batch reveal weights with mismatched vector input lenghts."
+    },
+    {
+     "index": 81,
+     "name": "CommittingWeightsTooFast",
+     "docs": "A transactor exceeded the rate limit for setting weights."
+    },
+    {
+     "index": 82,
+     "name": "AmountTooLow",
+     "docs": "Stake amount is too low."
+    },
+    {
+     "index": 83,
+     "name": "InsufficientLiquidity",
+     "docs": "Not enough liquidity."
+    },
+    {
+     "index": 84,
+     "name": "SlippageTooHigh",
+     "docs": "Slippage is too high for the transaction."
+    },
+    {
+     "index": 85,
+     "name": "TransferDisallowed",
+     "docs": "Subnet disallows transfer."
+    },
+    {
+     "index": 86,
+     "name": "ActivityCutoffTooLow",
+     "docs": "Activity cutoff is being set too low."
+    },
+    {
+     "index": 87,
+     "name": "CallDisabled",
+     "docs": "Call is disabled"
+    },
+    {
+     "index": 88,
+     "name": "FirstEmissionBlockNumberAlreadySet",
+     "docs": "FirstEmissionBlockNumber is already set."
+    },
+    {
+     "index": 89,
+     "name": "NeedWaitingMoreBlocksToStarCall",
+     "docs": "need wait for more blocks to accept the start call extrinsic."
+    },
+    {
+     "index": 90,
+     "name": "NotEnoughAlphaOutToRecycle",
+     "docs": "Not enough AlphaOut on the subnet to recycle"
+    },
+    {
+     "index": 91,
+     "name": "CannotBurnOrRecycleOnRootSubnet",
+     "docs": "Cannot burn or recycle TAO from root subnet"
+    },
+    {
+     "index": 92,
+     "name": "UnableToRecoverPublicKey",
+     "docs": "Public key cannot be recovered."
+    },
+    {
+     "index": 93,
+     "name": "InvalidRecoveredPublicKey",
+     "docs": "Recovered public key is invalid."
+    },
+    {
+     "index": 94,
+     "name": "SubtokenDisabled",
+     "docs": "SubToken disabled now"
+    },
+    {
+     "index": 95,
+     "name": "HotKeySwapOnSubnetIntervalNotPassed",
+     "docs": "Too frequent hotkey swap on subnet"
+    },
+    {
+     "index": 96,
+     "name": "KeepStakeBlockedByCollateral",
+     "docs": "`keep_stake` hotkey swap refused because the old hotkey still has standing miner collateral. Stake would stay on the old key while the UID moves, stranding the bond. Swap with `keep_stake=false` so collateral migrates with the UID (lineage maps track the rename)."
+    },
+    {
+     "index": 97,
+     "name": "SameNetuid",
+     "docs": "Invalid netuid duplication"
+    },
+    {
+     "index": 98,
+     "name": "InsufficientTaoBalance",
+     "docs": "The caller does not have enough TAO balance for the operation."
+    },
+    {
+     "index": 99,
+     "name": "InvalidLeaseBeneficiary",
+     "docs": "Invalid lease beneficiary to register the leased network."
+    },
+    {
+     "index": 100,
+     "name": "LeaseCannotEndInThePast",
+     "docs": "Lease cannot end in the past."
+    },
+    {
+     "index": 101,
+     "name": "LeaseNetuidNotFound",
+     "docs": "Couldn't find the lease netuid."
+    },
+    {
+     "index": 102,
+     "name": "LeaseDoesNotExist",
+     "docs": "Lease does not exist."
+    },
+    {
+     "index": 103,
+     "name": "LeaseHasNoEndBlock",
+     "docs": "Lease has no end block."
+    },
+    {
+     "index": 104,
+     "name": "LeaseHasNotEnded",
+     "docs": "Lease has not ended."
+    },
+    {
+     "index": 105,
+     "name": "Overflow",
+     "docs": "An overflow occurred."
+    },
+    {
+     "index": 106,
+     "name": "BeneficiaryDoesNotOwnHotkey",
+     "docs": "Beneficiary does not own hotkey."
+    },
+    {
+     "index": 107,
+     "name": "ExpectedBeneficiaryOrigin",
+     "docs": "Expected beneficiary origin."
+    },
+    {
+     "index": 108,
+     "name": "AdminActionProhibitedDuringWeightsWindow",
+     "docs": "Admin operation is prohibited during the protected weights window"
+    },
+    {
+     "index": 109,
+     "name": "SymbolDoesNotExist",
+     "docs": "Symbol does not exist."
+    },
+    {
+     "index": 110,
+     "name": "SymbolAlreadyInUse",
+     "docs": "Symbol already in use."
+    },
+    {
+     "index": 111,
+     "name": "IncorrectCommitRevealVersion",
+     "docs": "Incorrect commit-reveal version."
+    },
+    {
+     "index": 112,
+     "name": "InvalidRevealRound",
+     "docs": "Reveal round is older than the most recently stored DRAND round."
+    },
+    {
+     "index": 113,
+     "name": "RevealPeriodTooLarge",
+     "docs": "Reveal period is too large."
+    },
+    {
+     "index": 114,
+     "name": "RevealPeriodTooSmall",
+     "docs": "Reveal period is too small."
+    },
+    {
+     "index": 115,
+     "name": "InvalidValue",
+     "docs": "Generic error for out-of-range parameter value"
+    },
+    {
+     "index": 116,
+     "name": "SubnetLimitReached",
+     "docs": "Subnet limit reached & there is no eligible subnet to prune"
+    },
+    {
+     "index": 117,
+     "name": "CannotAffordLockCost",
+     "docs": "Insufficient funds to meet the subnet lock cost"
+    },
+    {
+     "index": 118,
+     "name": "EvmKeyAssociateRateLimitExceeded",
+     "docs": "exceeded the rate limit for associating an EVM key."
+    },
+    {
+     "index": 119,
+     "name": "EvmKeyAssociationLimitExceeded",
+     "docs": "The EVM address already has the maximum number of associated UIDs on this subnet."
+    },
+    {
+     "index": 120,
+     "name": "SameAutoStakeHotkeyAlreadySet",
+     "docs": "Same auto stake hotkey already set"
+    },
+    {
+     "index": 121,
+     "name": "UidMapCouldNotBeCleared",
+     "docs": "The UID map for the subnet could not be cleared"
+    },
+    {
+     "index": 122,
+     "name": "TrimmingWouldExceedMaxImmunePercentage",
+     "docs": "Trimming would exceed the max immune neurons percentage"
+    },
+    {
+     "index": 123,
+     "name": "ChildParentInconsistency",
+     "docs": "Violating the rules of Childkey-Parentkey consistency"
+    },
+    {
+     "index": 124,
+     "name": "InvalidRootClaimThreshold",
+     "docs": "Invalid value of root claim threshold"
+    },
+    {
+     "index": 125,
+     "name": "TooManyUIDsPerMechanism",
+     "docs": "The maximum allowed UIDs times mechanism count should not exceed 256."
+    },
+    {
+     "index": 126,
+     "name": "VotingPowerTrackingNotEnabled",
+     "docs": "Voting power tracking is not enabled for this subnet."
+    },
+    {
+     "index": 127,
+     "name": "InvalidVotingPowerEmaAlpha",
+     "docs": "Invalid voting power EMA alpha value (must be <= 10^18)."
+    },
+    {
+     "index": 128,
+     "name": "Deprecated",
+     "docs": "Deprecated call."
+    },
+    {
+     "index": 129,
+     "name": "SubnetBuybackRateLimitExceeded",
+     "docs": "Subnet buyback exceeded the operation rate limit"
+    },
+    {
+     "index": 130,
+     "name": "NetworkDissolveAlreadyQueued",
+     "docs": "Network already in dissolved queue"
+    },
+    {
+     "index": 131,
+     "name": "AddStakeBurnRateLimitExceeded",
+     "docs": "\"Add stake and burn\" exceeded the operation rate limit"
+    },
+    {
+     "index": 132,
+     "name": "ColdkeySwapAnnounced",
+     "docs": "A coldkey swap has been announced for this account."
+    },
+    {
+     "index": 133,
+     "name": "ColdkeySwapDisputed",
+     "docs": "A coldkey swap for this account is under dispute."
+    },
+    {
+     "index": 134,
+     "name": "ColdkeySwapClearTooEarly",
+     "docs": "Coldkey swap clear too early."
+    },
+    {
+     "index": 135,
+     "name": "DisabledTemporarily",
+     "docs": "Disabled temporarily."
+    },
+    {
+     "index": 136,
+     "name": "RegistrationPriceLimitExceeded",
+     "docs": "Registration Price Limit Exceeded"
+    },
+    {
+     "index": 137,
+     "name": "LockHotkeyMismatch",
+     "docs": "Lock hotkey mismatch: existing lock is for a different hotkey."
+    },
+    {
+     "index": 138,
+     "name": "InsufficientStakeForLock",
+     "docs": "Insufficient stake on subnet to cover the lock amount."
+    },
+    {
+     "index": 139,
+     "name": "NoExistingLock",
+     "docs": "No existing lock found for the given coldkey and subnet."
+    },
+    {
+     "index": 140,
+     "name": "ActiveLockExists",
+     "docs": "There is already an active lock for the given coldkey."
+    },
+    {
+     "index": 141,
+     "name": "CannotUseSystemAccount",
+     "docs": "A system account cannot be used in this operation"
+    },
+    {
+     "index": 142,
+     "name": "UnlockAmountTooHigh",
+     "docs": "Trying to unlock more than locked"
+    },
+    {
+     "index": 143,
+     "name": "WaitingForDissolvedSubnetCleanup",
+     "docs": "Waiting for dissolved subnet cleanup."
+    },
+    {
+     "index": 144,
+     "name": "TempoOutOfBounds",
+     "docs": "The supplied tempo is outside the allowed range."
+    },
+    {
+     "index": 145,
+     "name": "ActivityCutoffFactorMilliOutOfBounds",
+     "docs": "The supplied activity-cutoff factor is outside the allowed range."
+    },
+    {
+     "index": 146,
+     "name": "EpochTriggerAlreadyPending",
+     "docs": "An epoch trigger is already pending for this subnet; wait for it to fire before triggering again."
+    },
+    {
+     "index": 147,
+     "name": "AutoEpochAlreadyImminent",
+     "docs": "The next automatic epoch is already imminent; a manual trigger would have no effect."
+    },
+    {
+     "index": 148,
+     "name": "DynamicTempoBlockedByCommitReveal",
+     "docs": "`trigger_epoch` is blocked because commit-reveal is enabled for this subnet: an out-of-band epoch would desync the CRv3 reveal window from the wall-clock Drand schedule and silently drop committed weights."
+    },
+    {
+     "index": 149,
+     "name": "AccountRejectsLockedAlpha",
+     "docs": "The destination coldkey rejects incoming locked alpha."
+    },
+    {
+     "index": 150,
+     "name": "LockIdOverFlow",
+     "docs": "The coldkey has already registered too many subnets"
+    },
+    {
+     "index": 151,
+     "name": "StartCallNotReady",
+     "docs": "Need to wait more blocks to do the start call."
+    },
+    {
+     "index": 152,
+     "name": "InsufficientAlphaBalance",
+     "docs": "The caller does not have enough Alpha stake for the operation."
+    },
+    {
+     "index": 153,
+     "name": "ColdkeyCollateralIncomplete",
+     "docs": "Coldkey swap could not fully migrate miner collateral: the old coldkey's [`ColdkeyMinerCollateral`] aggregate remained non-zero after migrating every indexed collateral hotkey. Failing closed avoids under-locking the destination unstake guard."
+    },
+    {
+     "index": 154,
+     "name": "ColdkeyCollateralPositionsFull",
+     "docs": "This coldkey already has the maximum number of distinct hotkeys with miner collateral on the subnet ([`crate::MAX_COLDKEY_COLLATERAL_HOTKEYS`])."
+    },
+    {
+     "index": 155,
+     "name": "BasketHasNoWeights",
+     "docs": "Retired (kept for SCALE index stability): direct basket deposits into a fund with no holdings are held as the fund's root (TAO cash) slot instead of erroring."
+    },
+    {
+     "index": 156,
+     "name": "RootStakeLocked",
+     "docs": "Root (netuid 0) stake is still within its `RootStakeUnlockInterval` hold window (measured from the last root stake add/remove/claim for that coldkey/hotkey) and cannot leave root yet. Prevents epoch-boundary just-in-time dividend sniping."
+    },
+    {
+     "index": 157,
+     "name": "BetaBasketSeedInProgress",
+     "docs": "The `migrate_seed_beta_basket_v2` seed has not completed. Basket deposits, claims, coldkey / root-touching hotkey swaps, and root stake add/remove/transfer/swap are paused until it finishes so snapshotted conversion cannot desync from live stake (`Σ owed == BasketShares`)."
+    },
+    {
+     "index": 158,
+     "name": "RootWeightSettingDisabled",
+     "docs": "Retired (kept for SCALE index stability): the `set_root_weights` extrinsic and its network-wide gate were removed. Funds have no target vector; dividends accumulate in place and composition changes only through `swap_basket`."
+    },
+    {
+     "index": 159,
+     "name": "RootClaimTooHeavy",
+     "docs": "A root claim would process more root hotkeys and basket rows than the admission envelope. Use `claim_root_with_hotkey` per validator so admission weight matches the holdings actually walked. A `claim_root_with_hotkey` also fails with this error when a `swap_basket` buy or a hotkey swap gave the same fund a new row earlier in the same transaction; send the claim in a later transaction."
+    },
+    {
+     "index": 160,
+     "name": "RootWeightCapExceeded",
+     "docs": "Retired (kept for SCALE index stability on the 463 testnet/devnet runtime): `set_root_weights` concentration cap. The live guard is [`Error::BasketConcentrationCapExceeded`]."
+    },
+    {
+     "index": 161,
+     "name": "BasketDepositPending",
+     "docs": "A queued root-dividend deposit could not be settled. Operations which change the hotkey's root claimant base must retry after the deposit becomes executable."
+    },
+    {
+     "index": 162,
+     "name": "InvalidBatchLength",
+     "docs": "A per-subnet weight batch is empty or has more items than there are networks."
+    },
+    {
+     "index": 163,
+     "name": "TooManyStakingHotkeys",
+     "docs": "The destination coldkey already stakes through the maximum number of hotkeys that third-party transfers may add, or the signer's own `StakingHotkeys` list is at its cap. Staking to a hotkey the coldkey already stakes through is still accepted."
+    },
+    {
+     "index": 164,
+     "name": "ColdkeySwapTooHeavy",
+     "docs": "The coldkey stakes through more hotkeys, holds more stake positions, or with the destination holds more gamma deposits, than a coldkey swap can move in one call. Consolidate first."
+    },
+    {
+     "index": 165,
+     "name": "BasketConcentrationCapExceeded",
+     "docs": "A `swap_basket` buy would leave the destination holding above [`crate::BasketConcentrationCap`] of fund NAV (holdings marked at realizable value). With the cap at 1/16 a traded fund must spread across at least 16 holdings. Not enforced while the chain has fewer subnets than the cap demands."
+    },
+    {
+     "index": 166,
+     "name": "BasketTradingDisabled",
+     "docs": "`swap_basket` is disabled network-wide ([`crate::BasketTradingEnabled`] is false)."
+    },
+    {
+     "index": 167,
+     "name": "BasketTradingFrozen",
+     "docs": "Basket trading is frozen for this validator hotkey by governance ([`crate::BasketTradingFrozen`])."
+    },
+    {
+     "index": 168,
+     "name": "BasketTurnoverBudgetExceeded",
+     "docs": "The trade would push more TAO through the fund than its turnover bucket holds ([`crate::BasketDailyTurnoverCap`] of fund NAV, refilling over [`crate::BasketTradeRefillBlocks`]). Wait for the bucket to refill or trade a smaller amount."
+    },
+    {
+     "index": 169,
+     "name": "BasketSameSubnet",
+     "docs": "`swap_basket` origin and destination are the same subnet."
+    },
+    {
+     "index": 170,
+     "name": "BasketLiquidityCapExceeded",
+     "docs": "The trade would leave the fund holding more of the destination subnet than [`crate::BasketLiquidityCap`] allows as a share of that subnet's alpha reserve. Trade a smaller amount or pick a deeper pool."
+    },
+    {
+     "index": 171,
+     "name": "BasketMinOutNotMet",
+     "docs": "The `swap_basket` buy leg credited less than the caller's `min_amount_out` (destination alpha, or TAO when the destination is root). The trade rolled back. Re-quote and retry, or lower the floor."
+    },
+    {
+     "index": 172,
+     "name": "BasketSwapBatchEmpty",
+     "docs": "A `swap_basket_many` call contained no trade legs. Submit at least one leg; the bounded call argument enforces the maximum at decode time."
+    },
+    {
+     "index": 173,
+     "name": "CommitPayloadTooLarge",
+     "docs": "Ciphertext exceeds the selected consensus mode's payload limit."
+    },
+    {
+     "index": 174,
+     "name": "CommitQueueFull",
+     "docs": "The subnet's shared Null timelock queue has reached its byte or count budget."
+    },
+    {
+     "index": 175,
+     "name": "AccountRejectsStakingHotkeyGrowth",
+     "docs": "The recipient refuses a new staking hotkey introduced by another account."
+    },
+    {
+     "index": 176,
+     "name": "EmissionWeightsLengthMismatch",
+     "docs": "`set_subnet_emission_weights`: `uids` and `values` must have the same length; each uid names the slot the matching value sets."
+    },
+    {
+     "index": 177,
+     "name": "EmissionWeightIndexOutOfRange",
+     "docs": "`set_subnet_emission_weights`: valid slots are 0 burn, 1 recycle, 2 owner, 3 validator, 4 miner. Gamma shares are set with `set_subnet_emission_weights_v2`."
+    },
+    {
+     "index": 178,
+     "name": "EmissionWeightIndexDuplicated",
+     "docs": "`set_subnet_emission_weights`: each slot may appear at most once per call."
+    },
+    {
+     "index": 179,
+     "name": "EmissionWeightsDoNotSumToOne",
+     "docs": "The five slots and the gamma shares must sum to exactly one (`u64::MAX` parts): the merged vector and the subnet's shares for `set_subnet_emission_weights`, the split given for `_v2`. `btcli subnets emission set-value` renormalizes before submitting."
+    },
+    {
+     "index": 180,
+     "name": "BurnEmissionMustBeZero",
+     "docs": "Deprecated: burn may be non-zero; the combined burn+recycle cap is [`Error::BurnRecycleEmissionAboveMaximum`]. Kept so SCALE error indices stay stable."
+    },
+    {
+     "index": 181,
+     "name": "RecycleEmissionMustBeZero",
+     "docs": "Deprecated: recycle may be non-zero; the combined burn+recycle cap is [`Error::BurnRecycleEmissionAboveMaximum`]. Kept so SCALE error indices stay stable."
+    },
+    {
+     "index": 182,
+     "name": "OwnerEmissionAboveMaximum",
+     "docs": "`set_subnet_emission_weights`: the owner cut (slot 2) may be at most 33% of emission."
+    },
+    {
+     "index": 183,
+     "name": "LeasedSubnetOwnerCutBelowMinimum",
+     "docs": "`set_subnet_emission_weights`: this subnet was created through a lease, so its owner cut (slot 2) may not drop below the launch default (18%) and squeeze lease dividends. Root is bound by this rule too."
+    },
+    {
+     "index": 184,
+     "name": "ValidatorEmissionAboveMaximum",
+     "docs": "`set_subnet_emission_weights`: the validator share (slot 3) may be at most 50% of emission."
+    },
+    {
+     "index": 185,
+     "name": "ValidatorEmissionTooLowToPreserveRoot",
+     "docs": "`set_subnet_emission_weights`: root is paid its baseline share of this subnet's emission (what root earns here with the default validator share and the global `TaoWeight`) off the top of the validator slot every block, and alpha validators get the rest. The requested validator share (slot 3) is at or below root's baseline share right now, so validators would receive nothing. Raise the validator share above the baseline and resubmit."
+    },
+    {
+     "index": 186,
+     "name": "MinerEmissionBelowMinimum",
+     "docs": "`set_subnet_emission_weights`: the miner share (slot 4) must be at least 33% of emission."
+    },
+    {
+     "index": 187,
+     "name": "EmissionWeightsNotSettableOnRoot",
+     "docs": "`set_subnet_emission_weights`: the root subnet has no emission vector."
+    },
+    {
+     "index": 188,
+     "name": "ColdkeySwapDestinationReserved",
+     "docs": "This account is reserved as the destination of an in-flight coldkey-swap announcement, so it cannot be registered as a hotkey (and another coldkey cannot announce to it) until that announcement is executed, cleared, released by the destination, reset, or the reservation TTL expires. Prevents recovery-delay griefing after announce reveals the dest."
+    },
+    {
+     "index": 189,
+     "name": "ColdkeySwapDestinationReservationNotFound",
+     "docs": "No live coldkey-swap destination reservation exists for this account."
+    },
+    {
+     "index": 190,
+     "name": "HotkeyOwnerPolicyViolation",
+     "docs": "An ownership change would weaken a protected account's authorization."
+    },
+    {
+     "index": 191,
+     "name": "TaoUsdPriceUnavailable",
+     "docs": "Minting gamma needs a TAO/USD feed at most 300 blocks old."
+    },
+    {
+     "index": 192,
+     "name": "GammaDisabled",
+     "docs": "Gamma minting is disabled network-wide or on this subnet."
+    },
+    {
+     "index": 193,
+     "name": "TooManyGammaDeposits",
+     "docs": "The coldkey would exceed 64 gamma deposits on this subnet, or 32 in all if another opens one."
+    },
+    {
+     "index": 194,
+     "name": "GammaDepositDoesNotExist",
+     "docs": "The hotkey holds no gamma deposit on this subnet."
+    },
+    {
+     "index": 195,
+     "name": "GammaDepositNotEmpty",
+     "docs": "A gamma deposit with a balance cannot be closed."
+    },
+    {
+     "index": 196,
+     "name": "GammaDepositSpenderMismatch",
+     "docs": "Deprecated: deposits have no spender. Kept so SCALE error indices stay stable."
+    },
+    {
+     "index": 197,
+     "name": "GammaDepositDailySpendCapMismatch",
+     "docs": "A mint or deposit named a daily spend cap other than its gamma deposit's, or a move would put gamma under a looser cap than its deposit's."
+    },
+    {
+     "index": 198,
+     "name": "NotGammaDepositSpender",
+     "docs": "Deprecated: deposits have no spender. Kept so SCALE error indices stay stable."
+    },
+    {
+     "index": 199,
+     "name": "InsufficientGammaBalance",
+     "docs": "The gamma deposit's balance, or the coldkey's gamma balance, is below the amount."
+    },
+    {
+     "index": 200,
+     "name": "GammaDepositDailySpendCapExceeded",
+     "docs": "The amount is above what the gamma deposit's daily spend cap allows now."
+    },
+    {
+     "index": 201,
+     "name": "BurnRecycleEmissionAboveMaximum",
+     "docs": "`set_subnet_emission_weights`: burn (slot 0) and recycle (slot 1) together may be at most 33% of emission."
+    },
+    {
+     "index": 202,
+     "name": "EmissionSlotsNotAscending",
+     "docs": "`set_subnet_emission_weights_v2`: the split's slots are not in strictly ascending order."
+    },
+    {
+     "index": 203,
+     "name": "GammaEmissionAboveMaximum",
+     "docs": "`set_subnet_emission_weights_v2`: a gamma share may be at most 10% of emission."
+    },
+    {
+     "index": 204,
+     "name": "GammaEmissionTargetNotWhitelisted",
+     "docs": "`set_subnet_emission_weights_v2`: a gamma share names a subnet that is not whitelisted for gamma emission."
+    },
+    {
+     "index": 205,
+     "name": "TooManyGammaShares",
+     "docs": "`set_subnet_emission_weights_v2`: a split may have at most 16 gamma shares."
+    },
+    {
+     "index": 206,
+     "name": "GammaEmissionNotSettableOnLeasedSubnet",
+     "docs": "`set_subnet_emission_weights_v2`: a subnet under a lease may not have gamma shares."
+    },
+    {
+     "index": 207,
+     "name": "ServiceDoesNotExist",
+     "docs": "The hotkey has no service on this subnet."
+    },
+    {
+     "index": 208,
+     "name": "NotMechWeightDelegate",
+     "docs": "The signer is not the validator's delegate for this exact mechanism."
+    },
+    {
+     "index": 209,
+     "name": "TooManyWeightsForNullMechanism",
+     "docs": "A Null weight row exceeds the total row budget divided by mechanism count."
+    }
+   ]
+  },
+  "Utility": {
+   "index": 11,
+   "errors": [
+    {
+     "index": 0,
+     "name": "TooManyCalls",
+     "docs": "Too many calls batched."
+    },
+    {
+     "index": 1,
+     "name": "InvalidDerivedAccount",
+     "docs": "Bad input data for derived account ID"
+    },
+    {
+     "index": 2,
+     "name": "SafeDerivationFailed",
+     "docs": "No full-width off-curve account could be derived within the fixed bound."
+    }
+   ]
+  },
+  "Sudo": {
+   "index": 12,
+   "errors": [
+    {
+     "index": 0,
+     "name": "RequireSudo",
+     "docs": "Sender must be the Sudo account."
+    }
+   ]
+  },
+  "Multisig": {
+   "index": 13,
+   "errors": [
+    {
+     "index": 0,
+     "name": "MinimumThreshold",
+     "docs": "Threshold must be 2 or greater."
+    },
+    {
+     "index": 1,
+     "name": "AlreadyApproved",
+     "docs": "Call is already approved by this signatory."
+    },
+    {
+     "index": 2,
+     "name": "NoApprovalsNeeded",
+     "docs": "Call doesn't need any (more) approvals."
+    },
+    {
+     "index": 3,
+     "name": "TooFewSignatories",
+     "docs": "There are too few signatories in the list."
+    },
+    {
+     "index": 4,
+     "name": "TooManySignatories",
+     "docs": "There are too many signatories in the list."
+    },
+    {
+     "index": 5,
+     "name": "SignatoriesOutOfOrder",
+     "docs": "The signatories were provided out of order; they should be ordered."
+    },
+    {
+     "index": 6,
+     "name": "SenderInSignatories",
+     "docs": "The sender was contained in the other signatories; it shouldn't be."
+    },
+    {
+     "index": 7,
+     "name": "NotFound",
+     "docs": "Multisig operation not found in storage."
+    },
+    {
+     "index": 8,
+     "name": "NotOwner",
+     "docs": "Only the account that originally created the multisig is able to cancel it or update its deposits."
+    },
+    {
+     "index": 9,
+     "name": "NoTimepoint",
+     "docs": "No timepoint was given, yet the multisig operation is already underway."
+    },
+    {
+     "index": 10,
+     "name": "WrongTimepoint",
+     "docs": "A different timepoint was given to the multisig operation that is underway."
+    },
+    {
+     "index": 11,
+     "name": "UnexpectedTimepoint",
+     "docs": "A timepoint was given, yet no multisig operation is underway."
+    },
+    {
+     "index": 12,
+     "name": "MaxWeightTooLow",
+     "docs": "The maximum weight information provided was too low."
+    },
+    {
+     "index": 13,
+     "name": "AlreadyStored",
+     "docs": "The data to be stored is already stored."
+    },
+    {
+     "index": 14,
+     "name": "SafeDerivationFailed",
+     "docs": "All bounded address candidates admit a legacy raw public key."
+    },
+    {
+     "index": 15,
+     "name": "InvalidSafeAccountId",
+     "docs": "Safe accounts require an exact, untruncated 32-byte account encoding."
+    },
+    {
+     "index": 16,
+     "name": "ThresholdTooHigh",
+     "docs": "The threshold exceeds the number of signatories."
+    }
+   ]
+  },
+  "Preimage": {
+   "index": 14,
+   "errors": [
+    {
+     "index": 0,
+     "name": "TooBig",
+     "docs": "Preimage is too large to store on-chain."
+    },
+    {
+     "index": 1,
+     "name": "AlreadyNoted",
+     "docs": "Preimage has already been noted on-chain."
+    },
+    {
+     "index": 2,
+     "name": "NotAuthorized",
+     "docs": "The user is not authorized to perform this action."
+    },
+    {
+     "index": 3,
+     "name": "NotNoted",
+     "docs": "The preimage cannot be removed since it has not yet been noted."
+    },
+    {
+     "index": 4,
+     "name": "Requested",
+     "docs": "A preimage may not be removed when there are outstanding requests."
+    },
+    {
+     "index": 5,
+     "name": "NotRequested",
+     "docs": "The preimage request cannot be removed since no outstanding requests exist."
+    },
+    {
+     "index": 6,
+     "name": "TooMany",
+     "docs": "More than `MAX_HASH_UPGRADE_BULK_COUNT` hashes were requested to be upgraded at once."
+    },
+    {
+     "index": 7,
+     "name": "TooFew",
+     "docs": "Too few hashes were requested to be upgraded (i.e. zero)."
+    }
+   ]
+  },
+  "Scheduler": {
+   "index": 15,
+   "errors": [
+    {
+     "index": 0,
+     "name": "FailedToSchedule",
+     "docs": "Failed to schedule a call"
+    },
+    {
+     "index": 1,
+     "name": "NotFound",
+     "docs": "Cannot find the scheduled call."
+    },
+    {
+     "index": 2,
+     "name": "TargetBlockNumberInPast",
+     "docs": "Given target block number is in the past."
+    },
+    {
+     "index": 3,
+     "name": "RescheduleNoChange",
+     "docs": "Reschedule failed because it does not change scheduled time."
+    },
+    {
+     "index": 4,
+     "name": "Named",
+     "docs": "Attempt to use a non-named function on a named task."
+    }
+   ]
+  },
+  "Proxy": {
+   "index": 16,
+   "errors": [
+    {
+     "index": 0,
+     "name": "TooMany",
+     "docs": "There are too many proxies registered or too many announcements pending."
+    },
+    {
+     "index": 1,
+     "name": "NotFound",
+     "docs": "Proxy registration not found."
+    },
+    {
+     "index": 2,
+     "name": "NotProxy",
+     "docs": "Sender is not a proxy of the account to be proxied."
+    },
+    {
+     "index": 3,
+     "name": "Unproxyable",
+     "docs": "A call which is incompatible with the proxy type's filter was attempted."
+    },
+    {
+     "index": 4,
+     "name": "Duplicate",
+     "docs": "Account is already a proxy."
+    },
+    {
+     "index": 5,
+     "name": "NoPermission",
+     "docs": "Call may not be made by proxy because it may escalate its privileges."
+    },
+    {
+     "index": 6,
+     "name": "Unannounced",
+     "docs": "Announcement, if made at all, was made too recently."
+    },
+    {
+     "index": 7,
+     "name": "NoSelfProxy",
+     "docs": "Cannot add self as proxy."
+    },
+    {
+     "index": 8,
+     "name": "AnnouncementDepositInvariantViolated",
+     "docs": "Invariant violated: deposit recomputation returned None after updating announcements."
+    },
+    {
+     "index": 9,
+     "name": "InvalidDerivedAccountId",
+     "docs": "Failed to derive a valid account id from the provided entropy."
+    },
+    {
+     "index": 10,
+     "name": "AccountPolicyViolation",
+     "docs": "This delegation would weaken the real account's authorization policy."
+    },
+    {
+     "index": 11,
+     "name": "SafeDerivationFailed",
+     "docs": "No full-width off-curve account could be derived within the fixed bound."
+    }
+   ]
+  },
+  "Commitments": {
+   "index": 18,
+   "errors": [
+    {
+     "index": 0,
+     "name": "TooManyFieldsInCommitmentInfo",
+     "docs": "Account passed too many additional fields to their commitment"
+    },
+    {
+     "index": 1,
+     "name": "AccountNotAllowedCommit",
+     "docs": "Account is not allowed to make commitments to the chain"
+    },
+    {
+     "index": 2,
+     "name": "SpaceLimitExceeded",
+     "docs": "Space Limit Exceeded for the current interval"
+    },
+    {
+     "index": 3,
+     "name": "UnexpectedUnreserveLeftover",
+     "docs": "Indicates that unreserve returned a leftover, which is unexpected."
+    },
+    {
+     "index": 4,
+     "name": "TimelockRevealFailedNotAllowed",
+     "docs": "`TimelockRevealFailed` fields may only be created by the runtime."
+    },
+    {
+     "index": 5,
+     "name": "MechanismDoesNotExist",
+     "docs": "The target mechanism does not exist."
+    },
+    {
+     "index": 6,
+     "name": "AccountNotAuthorized",
+     "docs": "The signer is not authorized to fund this hotkey commitment."
+    },
+    {
+     "index": 7,
+     "name": "BurnPriceLimitExceeded",
+     "docs": "The current price is above the caller's `max_burn`."
+    },
+    {
+     "index": 8,
+     "name": "FreeCommitmentDisabled",
+     "docs": "A free hotkey-signed commit cannot pay this channel's enabled burn."
+    },
+    {
+     "index": 9,
+     "name": "ChannelMigrationPending",
+     "docs": "This hotkey's channels are awaiting a bounded hotkey-swap migration."
+    }
+   ]
+  },
+  "AdminUtils": {
+   "index": 19,
+   "errors": [
+    {
+     "index": 0,
+     "name": "SubnetDoesNotExist",
+     "docs": "The subnet does not exist, check the netuid parameter"
+    },
+    {
+     "index": 1,
+     "name": "MaxValidatorsLargerThanMaxUIds",
+     "docs": "The maximum number of subnet validators must be less than the maximum number of allowed UIDs in the subnet."
+    },
+    {
+     "index": 2,
+     "name": "MaxAllowedUIdsLessThanCurrentUIds",
+     "docs": "The maximum number of subnet validators must be more than the current number of UIDs already in the subnet."
+    },
+    {
+     "index": 3,
+     "name": "BondsMovingAverageMaxReached",
+     "docs": "The maximum value for bonds moving average is reached"
+    },
+    {
+     "index": 4,
+     "name": "NegativeSigmoidSteepness",
+     "docs": "Only root can set negative sigmoid steepness values"
+    },
+    {
+     "index": 5,
+     "name": "ValueNotInBounds",
+     "docs": "Value not in allowed bounds."
+    },
+    {
+     "index": 6,
+     "name": "MinAllowedUidsGreaterThanCurrentUids",
+     "docs": "The minimum allowed UIDs must be less than the current number of UIDs in the subnet."
+    },
+    {
+     "index": 7,
+     "name": "MinAllowedUidsGreaterThanMaxAllowedUids",
+     "docs": "The minimum allowed UIDs must be less than the maximum allowed UIDs."
+    },
+    {
+     "index": 8,
+     "name": "MaxAllowedUidsLessThanMinAllowedUids",
+     "docs": "The maximum allowed UIDs must be greater than the minimum allowed UIDs."
+    },
+    {
+     "index": 9,
+     "name": "MaxAllowedUidsGreaterThanDefaultMaxAllowedUids",
+     "docs": "The maximum allowed UIDs must be less than the default maximum allowed UIDs."
+    },
+    {
+     "index": 10,
+     "name": "InvalidValue",
+     "docs": "Bad parameter value"
+    },
+    {
+     "index": 11,
+     "name": "NotPermittedOnRootSubnet",
+     "docs": "Operation is not permitted on the root network."
+    },
+    {
+     "index": 12,
+     "name": "POWRegistrationDisabled",
+     "docs": "POW Registration has been deprecated"
+    },
+    {
+     "index": 13,
+     "name": "Deprecated",
+     "docs": "Call is deprecated"
+    },
+    {
+     "index": 14,
+     "name": "CollateralLockShareTooHigh",
+     "docs": "The collateral lock share exceeds the settable maximum (95% of the registration price)."
+    },
+    {
+     "index": 15,
+     "name": "CollateralDrainRatioOutOfBounds",
+     "docs": "The collateral drain ratio must be positive and at most the settable maximum."
+    },
+    {
+     "index": 16,
+     "name": "GrandpaChangeDelayMustBeZero",
+     "docs": "GRANDPA changes must take effect at the end of the current block."
+    }
+   ]
+  },
+  "SafeMode": {
+   "index": 20,
+   "errors": [
+    {
+     "index": 0,
+     "name": "Entered",
+     "docs": "The safe-mode is (already or still) entered."
+    },
+    {
+     "index": 1,
+     "name": "Exited",
+     "docs": "The safe-mode is (already or still) exited."
+    },
+    {
+     "index": 2,
+     "name": "NotConfigured",
+     "docs": "This functionality of the pallet is disabled by the configuration."
+    },
+    {
+     "index": 3,
+     "name": "NoDeposit",
+     "docs": "There is no balance reserved."
+    },
+    {
+     "index": 4,
+     "name": "AlreadyDeposited",
+     "docs": "The account already has a deposit reserved and can therefore not enter or extend again."
+    },
+    {
+     "index": 5,
+     "name": "CannotReleaseYet",
+     "docs": "This deposit cannot be released yet."
+    },
+    {
+     "index": 6,
+     "name": "CurrencyError",
+     "docs": "An error from the underlying `Currency`."
+    }
+   ]
+  },
+  "Ethereum": {
+   "index": 21,
+   "errors": [
+    {
+     "index": 0,
+     "name": "InvalidSignature",
+     "docs": "Signature is invalid."
+    },
+    {
+     "index": 1,
+     "name": "PreLogExists",
+     "docs": "Pre-log is present, therefore transact is not allowed."
+    }
+   ]
+  },
+  "EVM": {
+   "index": 22,
+   "errors": [
+    {
+     "index": 0,
+     "name": "BalanceLow",
+     "docs": "Not enough balance to perform action"
+    },
+    {
+     "index": 1,
+     "name": "FeeOverflow",
+     "docs": "Calculating total fee overflowed"
+    },
+    {
+     "index": 2,
+     "name": "PaymentOverflow",
+     "docs": "Calculating total payment overflowed"
+    },
+    {
+     "index": 3,
+     "name": "WithdrawFailed",
+     "docs": "Withdraw fee failed"
+    },
+    {
+     "index": 4,
+     "name": "GasPriceTooLow",
+     "docs": "Gas price is too low."
+    },
+    {
+     "index": 5,
+     "name": "InvalidNonce",
+     "docs": "Nonce is invalid"
+    },
+    {
+     "index": 6,
+     "name": "GasLimitTooLow",
+     "docs": "Gas limit is too low."
+    },
+    {
+     "index": 7,
+     "name": "GasLimitTooHigh",
+     "docs": "Gas limit is too high."
+    },
+    {
+     "index": 8,
+     "name": "InvalidChainId",
+     "docs": "The chain id is invalid."
+    },
+    {
+     "index": 9,
+     "name": "InvalidSignature",
+     "docs": "the signature is invalid."
+    },
+    {
+     "index": 10,
+     "name": "Reentrancy",
+     "docs": "EVM reentrancy"
+    },
+    {
+     "index": 11,
+     "name": "TransactionMustComeFromEOA",
+     "docs": "EIP-3607,"
+    },
+    {
+     "index": 12,
+     "name": "Undefined",
+     "docs": "Undefined error."
+    },
+    {
+     "index": 13,
+     "name": "NotAllowed",
+     "docs": "Origin is not allowed to perform the operation."
+    },
+    {
+     "index": 14,
+     "name": "CreateOriginNotAllowed",
+     "docs": "Address not allowed to deploy contracts either via CREATE or CALL(CREATE)."
+    },
+    {
+     "index": 15,
+     "name": "AuthorizationListTooLarge",
+     "docs": "The authorization list exceeds the limit enforced before signature recovery."
+    }
+   ]
+  },
+  "Drand": {
+   "index": 26,
+   "errors": [
+    {
+     "index": 0,
+     "name": "NoneValue",
+     "docs": "The value retrieved was `None` as no value was previously set."
+    },
+    {
+     "index": 1,
+     "name": "StorageOverflow",
+     "docs": "There was an attempt to increment the value in storage over `u32::MAX`."
+    },
+    {
+     "index": 2,
+     "name": "DrandConnectionFailure",
+     "docs": "failed to connect to the"
+    },
+    {
+     "index": 3,
+     "name": "UnverifiedPulse",
+     "docs": "the pulse is invalid"
+    },
+    {
+     "index": 4,
+     "name": "InvalidRoundNumber",
+     "docs": "the round number did not increment"
+    },
+    {
+     "index": 5,
+     "name": "PulseVerificationError",
+     "docs": "the pulse could not be verified"
+    }
+   ]
+  },
+  "Crowdloan": {
+   "index": 27,
+   "errors": [
+    {
+     "index": 0,
+     "name": "DepositTooLow",
+     "docs": "The crowdloan initial deposit is too low."
+    },
+    {
+     "index": 1,
+     "name": "CapTooLow",
+     "docs": "The crowdloan cap is too low."
+    },
+    {
+     "index": 2,
+     "name": "MinimumContributionTooLow",
+     "docs": "The minimum contribution is too low."
+    },
+    {
+     "index": 3,
+     "name": "CannotEndInPast",
+     "docs": "The crowdloan cannot end in the past."
+    },
+    {
+     "index": 4,
+     "name": "BlockDurationTooShort",
+     "docs": "The crowdloan block duration is too short."
+    },
+    {
+     "index": 5,
+     "name": "BlockDurationTooLong",
+     "docs": "The block duration is too long."
+    },
+    {
+     "index": 6,
+     "name": "InsufficientBalance",
+     "docs": "The account does not have enough balance to pay for the initial deposit/contribution."
+    },
+    {
+     "index": 7,
+     "name": "Overflow",
+     "docs": "An overflow occurred."
+    },
+    {
+     "index": 8,
+     "name": "InvalidCrowdloanId",
+     "docs": "The crowdloan id is invalid."
+    },
+    {
+     "index": 9,
+     "name": "CapRaised",
+     "docs": "The crowdloan cap has been fully raised."
+    },
+    {
+     "index": 10,
+     "name": "ContributionPeriodEnded",
+     "docs": "The contribution period has ended."
+    },
+    {
+     "index": 11,
+     "name": "ContributionTooLow",
+     "docs": "The contribution is too low."
+    },
+    {
+     "index": 12,
+     "name": "InvalidOrigin",
+     "docs": "The origin of this call is invalid."
+    },
+    {
+     "index": 13,
+     "name": "AlreadyFinalized",
+     "docs": "The crowdloan has already been finalized."
+    },
+    {
+     "index": 14,
+     "name": "AlreadyFinalizing",
+     "docs": "A crowdloan finalization is already in progress."
+    },
+    {
+     "index": 15,
+     "name": "ContributionPeriodNotEnded",
+     "docs": "The crowdloan contribution period has not ended yet."
+    },
+    {
+     "index": 16,
+     "name": "NoContribution",
+     "docs": "The contributor has no contribution for this crowdloan."
+    },
+    {
+     "index": 17,
+     "name": "CapNotRaised",
+     "docs": "The crowdloan cap has not been raised."
+    },
+    {
+     "index": 18,
+     "name": "Underflow",
+     "docs": "An underflow occurred."
+    },
+    {
+     "index": 19,
+     "name": "CallUnavailable",
+     "docs": "Call to dispatch was not found in the preimage storage."
+    },
+    {
+     "index": 20,
+     "name": "NotReadyToDissolve",
+     "docs": "The crowdloan is not ready to be dissolved, it still has contributions."
+    },
+    {
+     "index": 21,
+     "name": "DepositCannotBeWithdrawn",
+     "docs": "The deposit cannot be withdrawn from the crowdloan."
+    },
+    {
+     "index": 22,
+     "name": "MaxContributorsReached",
+     "docs": "The maximum number of contributors has been reached."
+    },
+    {
+     "index": 23,
+     "name": "InvalidFinalizationConfig",
+     "docs": "Exactly one of call or target address must be provided."
+    },
+    {
+     "index": 24,
+     "name": "MaxContributionReached",
+     "docs": "The contributor has already reached the maximum contribution."
+    },
+    {
+     "index": 25,
+     "name": "MaximumContributionTooLow",
+     "docs": "The maximum contribution is too low."
+    },
+    {
+     "index": 26,
+     "name": "MinimumContributionTooHigh",
+     "docs": "The minimum contribution is too high."
+    },
+    {
+     "index": 27,
+     "name": "FundsNotSettled",
+     "docs": "The finalization call did not spend the full amount raised."
+    }
+   ]
+  },
+  "Swap": {
+   "index": 28,
+   "errors": [
+    {
+     "index": 0,
+     "name": "FeeRateTooHigh",
+     "docs": "The fee rate is too high"
+    },
+    {
+     "index": 1,
+     "name": "InsufficientInputAmount",
+     "docs": "The provided amount is insufficient for the swap."
+    },
+    {
+     "index": 2,
+     "name": "InsufficientLiquidity",
+     "docs": "The provided liquidity is insufficient for the operation."
+    },
+    {
+     "index": 3,
+     "name": "PriceLimitExceeded",
+     "docs": "The operation would exceed the price limit."
+    },
+    {
+     "index": 4,
+     "name": "InsufficientBalance",
+     "docs": "The caller does not have enough balance for the operation."
+    },
+    {
+     "index": 5,
+     "name": "InvalidTickRange",
+     "docs": "The provided tick range is invalid."
+    },
+    {
+     "index": 6,
+     "name": "InvalidLiquidityValue",
+     "docs": "Provided liquidity parameter is invalid (likely too small)"
+    },
+    {
+     "index": 7,
+     "name": "ReservesTooLow",
+     "docs": "Reserves too low for operation."
+    },
+    {
+     "index": 8,
+     "name": "MechanismDoesNotExist",
+     "docs": "The subnet does not exist."
+    },
+    {
+     "index": 9,
+     "name": "SubtokenDisabled",
+     "docs": "The subnet does not have subtoken enabled"
+    },
+    {
+     "index": 10,
+     "name": "ReservesOutOfBalance",
+     "docs": "Swap reserves are too imbalanced"
+    },
+    {
+     "index": 11,
+     "name": "SwapInputTooLarge",
+     "docs": "Swap input is too large relative to input-side liquidity"
+    },
+    {
+     "index": 12,
+     "name": "Deprecated",
+     "docs": "The extrinsic is deprecated"
+    }
+   ]
+  },
+  "Contracts": {
+   "index": 29,
+   "errors": [
+    {
+     "index": 0,
+     "name": "InvalidSchedule",
+     "docs": "Invalid schedule supplied, e.g. with zero weight of a basic operation."
+    },
+    {
+     "index": 1,
+     "name": "InvalidCallFlags",
+     "docs": "Invalid combination of flags supplied to `seal_call` or `seal_delegate_call`."
+    },
+    {
+     "index": 2,
+     "name": "OutOfGas",
+     "docs": "The executed contract exhausted its gas limit."
+    },
+    {
+     "index": 3,
+     "name": "OutputBufferTooSmall",
+     "docs": "The output buffer supplied to a contract API call was too small."
+    },
+    {
+     "index": 4,
+     "name": "TransferFailed",
+     "docs": "Performing the requested transfer failed. Probably because there isn't enough free balance in the sender's account."
+    },
+    {
+     "index": 5,
+     "name": "MaxCallDepthReached",
+     "docs": "Performing a call was denied because the calling depth reached the limit of what is specified in the schedule."
+    },
+    {
+     "index": 6,
+     "name": "ContractNotFound",
+     "docs": "No contract was found at the specified address."
+    },
+    {
+     "index": 7,
+     "name": "CodeTooLarge",
+     "docs": "The code supplied to `instantiate_with_code` exceeds the limit specified in the current schedule."
+    },
+    {
+     "index": 8,
+     "name": "CodeNotFound",
+     "docs": "No code could be found at the supplied code hash."
+    },
+    {
+     "index": 9,
+     "name": "CodeInfoNotFound",
+     "docs": "No code info could be found at the supplied code hash."
+    },
+    {
+     "index": 10,
+     "name": "OutOfBounds",
+     "docs": "A buffer outside of sandbox memory was passed to a contract API function."
+    },
+    {
+     "index": 11,
+     "name": "DecodingFailed",
+     "docs": "Input passed to a contract API function failed to decode as expected type."
+    },
+    {
+     "index": 12,
+     "name": "ContractTrapped",
+     "docs": "Contract trapped during execution."
+    },
+    {
+     "index": 13,
+     "name": "ValueTooLarge",
+     "docs": "The size defined in `T::MaxValueSize` was exceeded."
+    },
+    {
+     "index": 14,
+     "name": "TerminatedWhileReentrant",
+     "docs": "Termination of a contract is not allowed while the contract is already on the call stack. Can be triggered by `seal_terminate`."
+    },
+    {
+     "index": 15,
+     "name": "InputForwarded",
+     "docs": "`seal_call` forwarded this contracts input. It therefore is no longer available."
+    },
+    {
+     "index": 16,
+     "name": "RandomSubjectTooLong",
+     "docs": "The subject passed to `seal_random` exceeds the limit."
+    },
+    {
+     "index": 17,
+     "name": "TooManyTopics",
+     "docs": "The amount of topics passed to `seal_deposit_events` exceeds the limit."
+    },
+    {
+     "index": 18,
+     "name": "NoChainExtension",
+     "docs": "The chain does not provide a chain extension. Calling the chain extension results in this error. Note that this usually  shouldn't happen as deploying such contracts is rejected."
+    },
+    {
+     "index": 19,
+     "name": "XCMDecodeFailed",
+     "docs": "Failed to decode the XCM program."
+    },
+    {
+     "index": 20,
+     "name": "DuplicateContract",
+     "docs": "A contract with the same AccountId already exists."
+    },
+    {
+     "index": 21,
+     "name": "TerminatedInConstructor",
+     "docs": "A contract self destructed in its constructor.  This can be triggered by a call to `seal_terminate`."
+    },
+    {
+     "index": 22,
+     "name": "ReentranceDenied",
+     "docs": "A call tried to invoke a contract that is flagged as non-reentrant. The only other cause is that a call from a contract into the runtime tried to call back into `pallet-contracts`. This would make the whole pallet reentrant with regard to contract code execution which is not supported."
+    },
+    {
+     "index": 23,
+     "name": "StateChangeDenied",
+     "docs": "A contract attempted to invoke a state modifying API while being in read-only mode."
+    },
+    {
+     "index": 24,
+     "name": "StorageDepositNotEnoughFunds",
+     "docs": "Origin doesn't have enough balance to pay the required storage deposits."
+    },
+    {
+     "index": 25,
+     "name": "StorageDepositLimitExhausted",
+     "docs": "More storage was created than allowed by the storage deposit limit."
+    },
+    {
+     "index": 26,
+     "name": "CodeInUse",
+     "docs": "Code removal was denied because the code is still in use by at least one contract."
+    },
+    {
+     "index": 27,
+     "name": "ContractReverted",
+     "docs": "The contract ran to completion but decided to revert its storage changes. Please note that this error is only returned from extrinsics. When called directly or via RPC an `Ok` will be returned. In this case the caller needs to inspect the flags to determine whether a reversion has taken place."
+    },
+    {
+     "index": 28,
+     "name": "CodeRejected",
+     "docs": "The contract's code was found to be invalid during validation.  The most likely cause of this is that an API was used which is not supported by the node. This happens if an older node is used with a new version of ink!. Try updating your node to the newest available version.  A more detailed error can be found on the node console if debug messages are enabled by supplying `-lruntime::contracts=debug`."
+    },
+    {
+     "index": 29,
+     "name": "Indeterministic",
+     "docs": "An indeterministic code was used in a context where this is not permitted."
+    },
+    {
+     "index": 30,
+     "name": "MigrationInProgress",
+     "docs": "A pending migration needs to complete before the extrinsic can be called."
+    },
+    {
+     "index": 31,
+     "name": "NoMigrationPerformed",
+     "docs": "Migrate dispatch call was attempted but no migration was performed."
+    },
+    {
+     "index": 32,
+     "name": "MaxDelegateDependenciesReached",
+     "docs": "The contract has reached its maximum number of delegate dependencies."
+    },
+    {
+     "index": 33,
+     "name": "DelegateDependencyNotFound",
+     "docs": "The dependency was not found in the contract's delegate dependencies."
+    },
+    {
+     "index": 34,
+     "name": "DelegateDependencyAlreadyExists",
+     "docs": "The contract already depends on the given delegate dependency."
+    },
+    {
+     "index": 35,
+     "name": "CannotAddSelfAsDelegateDependency",
+     "docs": "Can not add a delegate dependency to the code hash of the contract itself."
+    },
+    {
+     "index": 36,
+     "name": "OutOfTransientStorage",
+     "docs": "Can not add more data to transient storage."
+    }
+   ]
+  },
+  "MevShield": {
+   "index": 30,
+   "errors": [
+    {
+     "index": 0,
+     "name": "BadEncKeyLen",
+     "docs": "The announced ML‑KEM encapsulation key length is invalid."
+    },
+    {
+     "index": 1,
+     "name": "Unreachable",
+     "docs": "Unreachable."
+    },
+    {
+     "index": 2,
+     "name": "TooManyPendingExtrinsics",
+     "docs": "Too many pending extrinsics in storage."
+    },
+    {
+     "index": 3,
+     "name": "WeightExceedsAbsoluteMax",
+     "docs": "Weight exceeds the absolute maximum (half of total block weight)."
+    }
+   ]
+  },
+  "LimitOrders": {
+   "index": 32,
+   "errors": [
+    {
+     "index": 0,
+     "name": "InvalidSignature",
+     "docs": "The provided signature does not match the order payload and signer."
+    },
+    {
+     "index": 1,
+     "name": "OrderAlreadyProcessed",
+     "docs": "The order has already been Fulfilled or Cancelled."
+    },
+    {
+     "index": 2,
+     "name": "OrderCancelled",
+     "docs": "Order has been cancelled"
+    },
+    {
+     "index": 3,
+     "name": "OrderExpired",
+     "docs": "The order's expiry timestamp is in the past."
+    },
+    {
+     "index": 4,
+     "name": "PriceConditionNotMet",
+     "docs": "The current market price does not satisfy the order's limit price."
+    },
+    {
+     "index": 5,
+     "name": "Unauthorized",
+     "docs": "Caller is not the order signer (required for cancellation)."
+    },
+    {
+     "index": 6,
+     "name": "SwapReturnedZero",
+     "docs": "The pool swap returned zero output for a non-zero input."
+    },
+    {
+     "index": 7,
+     "name": "RootNetUidNotAllowed",
+     "docs": "Root netuid (0) is not allowed for limit orders."
+    },
+    {
+     "index": 8,
+     "name": "OrderNetUidMismatch",
+     "docs": "An order in the batch targets a different netuid than the batch netuid parameter."
+    },
+    {
+     "index": 9,
+     "name": "LimitOrdersDisabled",
+     "docs": "Limit orders are disabled"
+    },
+    {
+     "index": 10,
+     "name": "RelayerMissMatch",
+     "docs": "Relayer not the same as specified in the order"
+    },
+    {
+     "index": 11,
+     "name": "PartialFillsNotEnabled",
+     "docs": "Partial fills not enabled for this order"
+    },
+    {
+     "index": 12,
+     "name": "IncorrectPartialFillAmount",
+     "docs": "Incorrect partial fill amount provided"
+    },
+    {
+     "index": 13,
+     "name": "RelayerRequiredForPartialFill",
+     "docs": "A relayer must be set on the order when using partial fills"
+    },
+    {
+     "index": 14,
+     "name": "ChainIdMismatch",
+     "docs": "The order's chain_id does not match the current chain."
+    },
+    {
+     "index": 15,
+     "name": "PalletHotkeyNotRegistered",
+     "docs": "The pallet hotkey has not been registered to the pallet account. Call on_runtime_upgrade or wait for genesis to complete registration before enabling the pallet."
+    },
+    {
+     "index": 16,
+     "name": "ArithmeticOverflow",
+     "docs": "A TAO -> alpha conversion overflowed the fixed-point range."
+    },
+    {
+     "index": 17,
+     "name": "DuplicateOrderInBatch",
+     "docs": "The same order appears more than once in a single batch."
+    },
+    {
+     "index": 18,
+     "name": "ZeroShareInBatch",
+     "docs": "An order's pro-rata share in the batch rounded down to zero. The whole batch is rejected so the order's input is never consumed without delivering any output (conservation), and the order stays retryable in a differently-composed batch."
+    },
+    {
+     "index": 19,
+     "name": "NoLinkedOutput",
+     "docs": "Linked order named a provider with no recorded output."
+    },
+    {
+     "index": 20,
+     "name": "LinkedOutputSignerMismatch",
+     "docs": "Linked order signer differs from the provider's signer."
+    },
+    {
+     "index": 21,
+     "name": "LinkedOutputAssetMismatch",
+     "docs": "Provider output asset is not what the linked order spends."
+    },
+    {
+     "index": 22,
+     "name": "LinkedOutputExpired",
+     "docs": "Provider record has passed its `expires_at` deadline."
+    },
+    {
+     "index": 23,
+     "name": "LinkedAmountResolvedToZero",
+     "docs": "Linked fraction floored to zero against the recorded output."
+    },
+    {
+     "index": 24,
+     "name": "PartialFillNotSupportedForLinkedAmount",
+     "docs": "Partial fill submitted against a linked (consuming) order."
+    },
+    {
+     "index": 25,
+     "name": "PartialFillNotSupportedForProvider",
+     "docs": "Partial fill submitted against a provider (`has_linked_order`)."
+    },
+    {
+     "index": 26,
+     "name": "LinkedOutputNotPrunable",
+     "docs": "`prune_linked_output` called by a non-signer on an unexpired record."
+    },
+    {
+     "index": 27,
+     "name": "OrderSignerFrozen",
+     "docs": "The order owner is temporarily prohibited from moving funds."
+    },
+    {
+     "index": 28,
+     "name": "OrderNonceUsed",
+     "docs": "The nonce was already consumed or names a different canonical order."
+    },
+    {
+     "index": 29,
+     "name": "OrderNotApproved",
+     "docs": "This full order has not been approved by its authenticated owner."
+    },
+    {
+     "index": 30,
+     "name": "OrderBatchTooLarge",
+     "docs": "The runtime batch capacity is smaller than the submitted authorized batch."
+    },
+    {
+     "index": 31,
+     "name": "InvalidAuthorizationMode",
+     "docs": "Nonce-bearing terms and proof authorization must use the same mode."
+    },
+    {
+     "index": 32,
+     "name": "TooManyApprovedOrders",
+     "docs": "The owner already has eight live account-approved orders."
+    },
+    {
+     "index": 33,
+     "name": "OrderAccountMissing",
+     "docs": "The owner must have an existing System account to hold approvals."
+    }
+   ]
+  },
+  "HashedAccounts": {
+   "index": 33,
+   "errors": [
+    {
+     "index": 0,
+     "name": "Disabled",
+     "docs": "Hashed account registration or authorization is disabled in this runtime."
+    },
+    {
+     "index": 1,
+     "name": "UnsupportedDescriptor",
+     "docs": "The descriptor version, scheme, or initial commitment is unsupported."
+    },
+    {
+     "index": 2,
+     "name": "DescriptorMismatch",
+     "docs": "The derived account is already registered with a different descriptor."
+    },
+    {
+     "index": 3,
+     "name": "NotRegistered",
+     "docs": "Register the hashed account before submitting its authorization proof."
+    },
+    {
+     "index": 4,
+     "name": "WrongGeneration",
+     "docs": "The proof does not use the account's currently active key generation."
+    },
+    {
+     "index": 5,
+     "name": "WrongCommitment",
+     "docs": "The revealed public key does not match the active key commitment."
+    },
+    {
+     "index": 6,
+     "name": "InvalidNextCommitment",
+     "docs": "The next commitment must obey the immutable account rotation policy."
+    },
+    {
+     "index": 7,
+     "name": "GenerationExhausted",
+     "docs": "The key generation counter cannot advance any further."
+    },
+    {
+     "index": 8,
+     "name": "InvalidSignature",
+     "docs": "The signature does not authorize this account and complete transaction."
+    },
+    {
+     "index": 9,
+     "name": "AliasCollision",
+     "docs": "Another account already owns the derived EVM alias."
+    },
+    {
+     "index": 10,
+     "name": "AuthenticationKindConflict",
+     "docs": "A different permanent authentication kind already owns this identity."
+    },
+    {
+     "index": 11,
+     "name": "InvalidDerivedAuthority",
+     "docs": "A derived descriptor is invalid or its dependencies are not protected."
+    },
+    {
+     "index": 12,
+     "name": "DerivedAuthorityTooComplex",
+     "docs": "The derived authority graph exceeds a deterministic runtime bound."
+    },
+    {
+     "index": 13,
+     "name": "RegistrationDepositTooHigh",
+     "docs": "The current registration reserve exceeds the sponsor's approved maximum."
+    }
+   ]
+  }
+ }
+}

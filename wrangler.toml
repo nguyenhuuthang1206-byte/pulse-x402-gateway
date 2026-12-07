@@ -1,0 +1,11 @@
+name = "pulse-x402-gateway"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+PAY_TO_EVM = "0xF09230db86A38e6fA8bB47e4736E6370Cfd0e064"
+NETWORK = "eip155:8453"
+FACILITATOR_URL = "https://facilitator.payai.network"
+DEPIN_SNAPSHOT_URL = "https://nguyenhuuthang1206-byte.github.io/solana-depin-pulse/data/latest.json"
+PRICE_USD = "$0.002"
