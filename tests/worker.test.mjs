@@ -60,7 +60,10 @@ const SAMPLE_SNAPSHOT = {
 function makeMockFacilitator() {
   return {
     getSupported: async () => ({
-      kinds: [{ x402Version: 2, scheme: "exact", network: "eip155:8453" }],
+      kinds: [
+        { x402Version: 2, scheme: "exact", network: "eip155:8453" },
+        { x402Version: 2, scheme: "exact", network: "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp", extra: { feePayer: "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4" } },
+      ],
       extensions: [],
       signers: {},
     }),
@@ -258,4 +261,18 @@ test("GET /openapi.json lists the three paid operations with x-payment-info and 
     assert.ok(op.responses["402"]);
     assert.ok(op.parameters.length >= 1);
   }
+});
+
+test("402 challenge offers USDC on Base and USDC on Solana", async () => {
+  const app = createApp({ facilitatorClient: makeMockFacilitator(), fetcher: makeMockFetcher() });
+  const res = await app.request("https://gateway.example.com/v1/bittensor/decode?pallet_index=7&error_index=29");
+  assert.equal(res.status, 402);
+  const ch = JSON.parse(Buffer.from(res.headers.get("payment-required"), "base64").toString("utf8"));
+  const nets = ch.accepts.map((a) => a.network);
+  assert.ok(nets.includes("eip155:8453"));
+  assert.ok(nets.includes("solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"));
+  const sol = ch.accepts.find((a) => a.network.startsWith("solana"));
+  assert.equal(sol.payTo, "9vukPnZVjyGdqxM3779QQh4AcGhC99oPsLhfg77gJW2Q");
+  assert.equal(sol.asset, "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v");
+  assert.equal(sol.amount, "2000");
 });

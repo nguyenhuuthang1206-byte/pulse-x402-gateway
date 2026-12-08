@@ -1,6 +1,6 @@
 # Pulse x402 Gateway
 
-A lightweight Cloudflare Worker exposing read-only Solana DePIN liquidity analytics and Bittensor Subtensor error decoding over **HTTP 402 (`x402`)** micro-payments (USDC on Base Mainnet `eip155:8453`) and a **Model Context Protocol (MCP)** JSON-RPC endpoint.
+A lightweight Cloudflare Worker exposing read-only Solana DePIN liquidity analytics and Bittensor Subtensor error decoding over **HTTP 402 (`x402`)** micro-payments (USDC on Base `eip155:8453` or USDC on Solana) and a **Model Context Protocol (MCP)** JSON-RPC endpoint.
 
 ## Endpoints
 
@@ -15,7 +15,7 @@ A lightweight Cloudflare Worker exposing read-only Solana DePIN liquidity analyt
 | `POST /mcp` | Free discovery / `$0.002` paid calls | Streamable HTTP MCP JSON-RPC 2.0 endpoint (`initialize`, `tools/list`, `tools/call`) |
 
 ## How payment works
-Paid routes answer `HTTP 402` with a `PAYMENT-REQUIRED` header (x402 v2): exact scheme, USDC on Base, `$0.002` per call.
+Paid routes answer `HTTP 402` with a `PAYMENT-REQUIRED` header (x402 v2): exact scheme, `$0.002` per call, payable in USDC on Base or USDC on Solana (the challenge lists both).
 Any x402 client (for example `@x402/fetch` or `x402-axios`) signs the USDC authorization and retries; the facilitator
 settles it on-chain. A call is only settled when the answer succeeds: lookups that miss (`404`), bad input (`400`) and
 upstream outages (`502`) are never charged.
@@ -55,7 +55,7 @@ npm run dev
    npm run deploy
    ```
 
-Payment settlement uses the configured `FACILITATOR_URL` in `wrangler.toml` (default `https://facilitator.payai.network`), settling USDC directly to `PAY_TO_EVM` on Base Mainnet (`eip155:8453`).
+Payment settlement uses the configured `FACILITATOR_URL` in `wrangler.toml` (default `https://facilitator.payai.network`), settling USDC directly to `PAY_TO_EVM` (Base) or `PAY_TO_SOL` (Solana).
 
 ## License
 

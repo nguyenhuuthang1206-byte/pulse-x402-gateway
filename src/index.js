@@ -3,6 +3,7 @@ import { cors } from "hono/cors";
 import { paymentMiddleware, x402ResourceServer } from "@x402/hono";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import { ExactEvmScheme } from "@x402/evm/exact/server";
+import { ExactSvmScheme } from "@x402/svm/exact/server";
 import { bazaarResourceServerExtension, declareDiscoveryExtension } from "@x402/extensions/bazaar";
 import {
   loadDepinSnapshot,
@@ -22,6 +23,8 @@ const SERVICE = { serviceName: "Pulse x402 Gateway", tags: ["solana", "depin", "
 const DEFAULT_ENV = {
   PAY_TO_EVM: "0xF09230db86A38e6fA8bB47e4736E6370Cfd0e064",
   NETWORK: "eip155:8453",
+  PAY_TO_SOL: "9vukPnZVjyGdqxM3779QQh4AcGhC99oPsLhfg77gJW2Q",
+  NETWORK_SOL: "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
   FACILITATOR_URL: "https://facilitator.payai.network",
   DEPIN_SNAPSHOT_URL: "https://nguyenhuuthang1206-byte.github.io/solana-depin-pulse/data/latest.json",
   PRICE_USD: "$0.002",
@@ -31,7 +34,11 @@ function buildPaymentConfig(env) {
   const payTo = env.PAY_TO_EVM || DEFAULT_ENV.PAY_TO_EVM;
   const network = env.NETWORK || DEFAULT_ENV.NETWORK;
   const price = env.PRICE_USD || DEFAULT_ENV.PRICE_USD;
+  // USDC on Base or USDC on Solana: the buyer picks whichever chain its wallet holds
   const accept = [{ scheme: "exact", price, network, payTo }];
+  if (env.PAY_TO_SOL && env.NETWORK_SOL) {
+    accept.push({ scheme: "exact", price, network: env.NETWORK_SOL, payTo: env.PAY_TO_SOL });
+  }
 
   const route = (description, discovery) => ({
     accepts: accept,
@@ -116,11 +123,12 @@ export function createApp(overrides = {}) {
 
   async function getX402Middleware(c) {
     const env = { ...DEFAULT_ENV, ...(c.env || {}), ...(overrides.env || {}) };
-    const key = `${env.FACILITATOR_URL}|${env.NETWORK}|${env.PAY_TO_EVM}|${env.PRICE_USD}`;
+    const key = `${env.FACILITATOR_URL}|${env.NETWORK}|${env.PAY_TO_EVM}|${env.NETWORK_SOL}|${env.PAY_TO_SOL}|${env.PRICE_USD}`;
     if (!cachedMw || cachedKey !== key) {
       const facilitator = overrides.facilitatorClient || new HTTPFacilitatorClient({ url: env.FACILITATOR_URL });
       const server = new x402ResourceServer(facilitator)
         .register(env.NETWORK, new ExactEvmScheme())
+        .register(env.NETWORK_SOL, new ExactSvmScheme())
         .registerExtension(bazaarResourceServerExtension);
       await server.initialize();
       cachedMw = paymentMiddleware(buildPaymentConfig(env), server, undefined, undefined, false);
@@ -176,6 +184,7 @@ export function createApp(overrides = {}) {
       protocol: "x402",
       network: env.NETWORK,
       payTo: env.PAY_TO_EVM,
+      solana: { network: env.NETWORK_SOL, payTo: env.PAY_TO_SOL },
       price_per_call: env.PRICE_USD,
       facilitator: env.FACILITATOR_URL,
       discovery: "/.well-known/x402.json",
