@@ -243,3 +243,19 @@ test("input guards: long token queries and empty decoder input are rejected with
   assert.equal(decodeSubtensorError({}).ok, false);
   assert.equal(decodeSubtensorError({ q: "Module { index: 7, error: [29, 0, 0, 0] }" }).matches[0].name, "SettingWeightsTooFast");
 });
+
+test("GET /openapi.json lists the three paid operations with x-payment-info and a 402 response", async () => {
+  const app = createApp({ facilitatorClient: makeMockFacilitator(), fetcher: makeMockFetcher() });
+  const res = await app.request("https://gateway.example.com/openapi.json");
+  assert.equal(res.status, 200);
+  const doc = await res.json();
+  assert.equal(doc.openapi, "3.1.0");
+  assert.ok(doc.info["x-guidance"]);
+  const ops = Object.values(doc.paths).flatMap((p) => Object.values(p));
+  assert.equal(ops.length, 3);
+  for (const op of ops) {
+    assert.equal(op["x-payment-info"].price.amount, "0.002000");
+    assert.ok(op.responses["402"]);
+    assert.ok(op.parameters.length >= 1);
+  }
+});

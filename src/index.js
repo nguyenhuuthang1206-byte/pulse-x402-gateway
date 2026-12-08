@@ -14,6 +14,7 @@ import {
   MCP_TOOL_NAMES,
   UpstreamError,
 } from "./handlers.js";
+import { buildOpenApi } from "./openapi.js";
 
 const MAX_MCP_BODY_BYTES = 16 * 1024;
 const SERVICE = { serviceName: "Pulse x402 Gateway", tags: ["solana", "depin", "liquidity", "analytics", "bittensor"] };
@@ -171,13 +172,14 @@ export function createApp(overrides = {}) {
     const stats = getSubtensorCatalogStats();
     return c.json({
       service: "pulse-x402-gateway",
-      version: "1.0.0",
+      version: "1.1.0",
       protocol: "x402",
       network: env.NETWORK,
       payTo: env.PAY_TO_EVM,
       price_per_call: env.PRICE_USD,
       facilitator: env.FACILITATOR_URL,
       discovery: "/.well-known/x402.json",
+      openapi: "/openapi.json",
       mcp: "/mcp",
       subtensor_catalog: stats,
       paid_endpoints: [
@@ -194,6 +196,11 @@ export function createApp(overrides = {}) {
       service: "pulse-x402-gateway",
       subtensor_catalog: getSubtensorCatalogStats(),
     });
+  });
+
+  app.get("/openapi.json", (c) => {
+    const env = { ...DEFAULT_ENV, ...(c.env || {}), ...(overrides.env || {}) };
+    return c.json(buildOpenApi(new URL(c.req.url).origin, env.PRICE_USD));
   });
 
   app.get("/.well-known/x402.json", (c) => {
