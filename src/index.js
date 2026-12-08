@@ -69,7 +69,7 @@ function buildPaymentConfig(env) {
         output: { example: { ok: true, generated_at: "2026-12-07T09:52:56+00:00", total_matched: 5, tokens: [{ symbol: "BLESS", market_cap_usd: 29300000, liq_to_mcap_pct: 0.049, top10_pct: 61.2 }] } },
       },
     ),
-    "GET /v1/depin/token/*": route(
+    "GET /v1/depin/token/:query": route(
       "Detailed Solana DePIN token profile with per-DEX liquidity breakdown, holder count, top-10 share, and mint.",
       {
         method: "GET",
@@ -215,13 +215,16 @@ export function createApp(overrides = {}) {
   app.get("/.well-known/x402.json", (c) => {
     const env = { ...DEFAULT_ENV, ...(c.env || {}), ...(overrides.env || {}) };
     const origin = new URL(c.req.url).origin;
+    const networks = env.PAY_TO_SOL && env.NETWORK_SOL ? [env.NETWORK, env.NETWORK_SOL] : [env.NETWORK];
     return c.json({
       version: 1,
       protocol: "x402",
       name: "Pulse x402 Gateway",
-      description: "Pay-per-call Solana DePIN liquidity risk analytics and Bittensor Subtensor error decoder settled in USDC on Base.",
+      description: "Pay-per-call Solana DePIN liquidity risk analytics and Bittensor Subtensor error decoder settled in USDC on Base or Solana.",
       network: env.NETWORK,
+      networks,
       payTo: env.PAY_TO_EVM,
+      solana: env.PAY_TO_SOL && env.NETWORK_SOL ? { network: env.NETWORK_SOL, payTo: env.PAY_TO_SOL } : undefined,
       mcp: `${origin}/mcp`,
       resources: [
         {
@@ -229,6 +232,7 @@ export function createApp(overrides = {}) {
           method: "GET",
           price: env.PRICE_USD,
           network: env.NETWORK,
+          networks,
           description: "Screen Solana DePIN tokens by DEX liquidity coverage, top-10 holder concentration, and sector.",
         },
         {
@@ -236,6 +240,7 @@ export function createApp(overrides = {}) {
           method: "GET",
           price: env.PRICE_USD,
           network: env.NETWORK,
+          networks,
           description: "Full profile for a Solana DePIN token including per-DEX liquidity breakdown and holder concentration.",
         },
         {
@@ -243,6 +248,7 @@ export function createApp(overrides = {}) {
           method: "GET",
           price: env.PRICE_USD,
           network: env.NETWORK,
+          networks,
           description: "Decode Bittensor Subtensor pallet errors by index or error text.",
         },
       ],
