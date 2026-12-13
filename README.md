@@ -57,6 +57,14 @@ npm run dev
 
 Payment settlement uses the configured `FACILITATOR_URL` in `wrangler.toml` (default `https://facilitator.payai.network`), settling USDC directly to `PAY_TO_EVM` (Base) or `PAY_TO_SOL` (Solana).
 
+## Related Live x402 & Web3 Tools
+- **ChainIntel x402** (`$0.001–$0.003` USDC): Solana token safety, multi-chain DEX pulse, DeFiLlama chain TVL, EVM address & gas — https://chain-intel-x402.pulse-x402-gateway.workers.dev/
+- **AgentUtils x402** (`$0.001` USDC): Prompt-injection guardrail screener, PII redactor, DeFi IL/APY math, JSON Schema validator, webpage metadata — https://agent-utils-x402.pulse-x402-gateway.workers.dev/
+- **Web3Text & Feed x402** (`$0.001–$0.002` USDC): Web-to-Markdown, RSS/Atom parser, Crypto Fear & Greed, GitHub repo intel — https://web3-text-feed-x402.pulse-x402-gateway.workers.dev/
+- **Solana DePIN Blinks** (1-tap USDC → DePIN swap): https://dial.to/?action=solana-action:https://solana-depin-blinks.pulse-x402-gateway.workers.dev/api/actions/swap?token=GRASS
+- **Multi-Chain Swap Hub** (EVM compare + bridge/swap): https://nguyenhuuthang1206-byte.github.io/multichain-swap-hub/
+- **Telegram DePIN Bot**: https://t.me/akepo_depin_bot
+
 ## License
 
 MIT
