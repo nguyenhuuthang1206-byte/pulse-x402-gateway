@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.nguyenhuuthang1206-byte/pulse-x402-gateway",
   "title": "Pulse x402 Gateway — Solana DePIN & Bittensor Subtensor MCP",
-  "description": "Pay-per-call Solana DePIN DEX liquidity risk analytics and Bittensor Subtensor error decoding via MCP Streamable HTTP and x402 USDC (Base & Solana).",
+  "description": "Solana DePIN liquidity risk analytics and Bittensor Subtensor error decoder via x402 USDC.",
   "status": "active",
   "repository": {
     "url": "https://github.com/nguyenhuuthang1206-byte/pulse-x402-gateway",
